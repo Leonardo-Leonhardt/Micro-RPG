@@ -16,6 +16,7 @@ public static class PersonagemFactory
         return tipo.ToLower() switch
         {
             "guerreiro" => new Guerreiro(nome),
+            "arqueiro" => new Arqueiro(nome),
             _ => throw new ArgumentException($"Tipo de personagem desconhecido: {tipo}")
         };
     }
