@@ -16,9 +16,13 @@ O objetivo do jogador é sobreviver ao maior número de turnos possível. O jogo
 
 ---
 
-## 🛡️ Classe Inicial: Guerreiro
+## 🛡️ Classes Jogáveis
 
-O Guerreiro é a classe inicial jogável que herda de `Personagem`:
+O jogador escolhe a classe na criação do personagem. Ambas herdam de `Personagem`.
+
+### Guerreiro
+
+Classe resistente, com mais vida e dano base:
 
 - **Vida Máxima Inicial:** 40 HP.
 - **Dano Base:** 7 (calcula um valor dinâmico entre `max(1, Dano - 3)` e `Dano` a cada ataque).
@@ -26,6 +30,17 @@ O Guerreiro é a classe inicial jogável que herda de `Personagem`:
 - **Atributos Especiais:**
   - **Chance de Crítico (`_chanCritico`):** 10% de chance de dobrar o dano final desferido.
   - **Chance de Evasão (`_chanEvasao`):** 5% de chance de esquiva completa de um golpe recebido.
+
+### Arqueiro
+
+Classe frágil, mas ágil e com muito mais chance de crítico:
+
+- **Vida Máxima Inicial:** 25 HP.
+- **Dano Base:** 5 (mesmo intervalo dinâmico entre `max(1, Dano - 3)` e `Dano` a cada ataque).
+- **Recuperação Base:** Restaura 60% da vida máxima quando todos os inimigos do turno são derrotados.
+- **Atributos Especiais:**
+  - **Chance de Crítico (`_chanCritico`):** 35% de chance de dobrar o dano final desferido.
+  - **Chance de Evasão (`_chanEvasao`):** 23% de chance de esquiva completa de um golpe recebido.
 
 ---
 
@@ -98,6 +113,11 @@ Especialização de `Entidade` voltada exclusivamente para o jogador, contendo m
 - **Métodos:**
   - `Atacar() : (int dano, bool critico)` — Sobrescreve o método sorteando um valor entre `max(1, _dano - 3)` e `_dano`, dobrando o valor e sinalizando `critico = true` quando o golpe crítico ocorre.
 
+#### `Arqueiro : Personagem` (Classe Filha)
+- **Construtor:** `Arqueiro(nome : string)` — Inicializa os atributos base (25 HP, 5 Dano, 35% Crítico, 23% Evasão e 60% de Recuperação).
+- **Métodos:**
+  - `Atacar() : (int dano, bool critico)` — Mesmo cálculo do Guerreiro (valor entre `max(1, _dano - 2)` e `_dano`, dobrado em caso de crítico), mas com uma chance de crítico bem maior.
+
 ---
 
 ### 👾 Hierarquia dos Monstros
@@ -123,7 +143,7 @@ Especialização de `Entidade` para criaturas hostis, centralizando os cálculos
 ### 🏭 Factories
 
 #### `PersonagemFactory`
-- `CriarPersonagem(tipo : string, nome : string) : Personagem` — Instancia o personagem correto a partir do tipo informado (atualmente suporta `"Guerreiro"`).
+- `CriarPersonagem(tipo : string, nome : string) : Personagem` — Instancia o personagem correto a partir do tipo informado (atualmente suporta `"Guerreiro"` e `"Arqueiro"`).
 
 #### `MobFactory`
 - `CriarMob(tipo : string, turno : int, num : int) : Mob` — Instancia o mob correto (`"Goblin"`, `"Esqueleto"` ou `"Goblin Hero"`) a partir do tipo, do turno atual e do número do mob na horda.
@@ -213,7 +233,8 @@ Micro-RPG/
     │   │   └── GoblinHero.cs
     │   └── Personagens/
     │       ├── Personagem.cs
-    │       └── Guerreiro.cs
+    │       ├── Guerreiro.cs
+    │       └── Arqueiro.cs
     ├── Program.cs
     └── Micro_RPG.csproj
 ```
@@ -232,8 +253,9 @@ Micro-RPG/
 - [x] Atualizar o diagrama de classes com as factories
 - [x] Identificar cada inimigo quando houver mais de um na horda (ex.: "Goblin 1", "Goblin 2")
 - [x] Exibir uma mensagem na tela a cada inimigo derrotado (ex.: "Goblin 1 morreu") e mostrar as recompensas (recuperação de vida e escolha de bônus) somente depois que toda a horda for eliminada
-- [ ] Adicionar novas classes jogáveis além do Guerreiro
-- [ ] Atualizar o diagrama de classes (nova versão): construtores dos mobs com o parâmetro `num`, `MobFactory.CriarMob(tipo, turno, num)` e `TurnoConcluido(ehTurnoEspecial : bool)`
+- [x] Adicionar o Arqueiro como segunda classe jogável
+- [x] Adicionar mais classes jogáveis além de Guerreiro
+- [ ] Atualizar o diagrama de classes (nova versão): a classe `Arqueiro`, construtores dos mobs com o parâmetro `num`, `MobFactory.CriarMob(tipo, turno, num)` e `TurnoConcluido(ehTurnoEspecial : bool)`
 - [ ] **Bug:** ao derrotar o Goblin Hero o jogador recupera vida e ganha os dois bônus automaticamente, mas o jogo ainda pede para escolher entre vida e dano — pular essa escolha nos turnos de chefe
 
 ---

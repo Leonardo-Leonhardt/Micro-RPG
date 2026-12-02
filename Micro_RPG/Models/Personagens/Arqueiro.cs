@@ -28,7 +28,7 @@ public class Arqueiro : Personagem
     /// <returns>O dano causado pelo ataque.</returns>
     public override (int dano, bool critico) Atacar()
     {
-        int danoMinimo = Math.Max(1, _dano - 3);
+        int danoMinimo = Math.Max(1, _dano - 2);
         int danoMaximo = _dano + 1;
         int danoDoTurno = Random.Shared.Next(danoMinimo, danoMaximo);
 
