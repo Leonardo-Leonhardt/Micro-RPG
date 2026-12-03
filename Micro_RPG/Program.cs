@@ -118,13 +118,16 @@ namespace Micro_RPG
             {
                 ShowCabecalho(cabecalho);
                 Console.WriteLine("\nEscolha o tipo de personagem:");
-                Console.WriteLine("1 - Guerreiro\n");
+                Console.WriteLine("1 - Guerreiro");
+                Console.WriteLine("2 - Arqueiro");
+                Console.WriteLine();
 
                 if (int.TryParse(Console.ReadLine(), out int opcao))
                 {
                     string resultado = opcao switch
                     {
                         1 => "Guerreiro",
+                        2 => "Arqueiro",
                         _ => null
                     };
 

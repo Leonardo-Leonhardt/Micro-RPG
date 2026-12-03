@@ -9,6 +9,7 @@ public class Guerreiro : Personagem
     /// <summary>
     /// Inicializa uma nova instância do Guerreiro.
     /// </summary>
+    /// <param name="nome">O nome do guerreiro.</param>
     public Guerreiro(string nome)
         : base(
             nome: nome,

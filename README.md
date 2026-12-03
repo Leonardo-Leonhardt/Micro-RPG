@@ -16,9 +16,13 @@ O objetivo do jogador é sobreviver ao maior número de turnos possível. O jogo
 
 ---
 
-## 🛡️ Classe Inicial: Guerreiro
+## 🛡️ Classes Jogáveis
 
-O Guerreiro é a classe inicial jogável que herda de `Personagem`:
+O jogador escolhe a classe na criação do personagem. Ambas herdam de `Personagem`.
+
+### Guerreiro
+
+Classe resistente, com mais vida e dano base:
 
 - **Vida Máxima Inicial:** 40 HP.
 - **Dano Base:** 7 (calcula um valor dinâmico entre `max(1, Dano - 3)` e `Dano` a cada ataque).
@@ -26,6 +30,17 @@ O Guerreiro é a classe inicial jogável que herda de `Personagem`:
 - **Atributos Especiais:**
   - **Chance de Crítico (`_chanCritico`):** 10% de chance de dobrar o dano final desferido.
   - **Chance de Evasão (`_chanEvasao`):** 5% de chance de esquiva completa de um golpe recebido.
+
+### Arqueiro
+
+Classe frágil, mas ágil e com muito mais chance de crítico:
+
+- **Vida Máxima Inicial:** 25 HP.
+- **Dano Base:** 5 (mesmo intervalo dinâmico entre `max(1, Dano - 2)` e `Dano` a cada ataque).
+- **Recuperação Base:** Restaura 60% da vida máxima quando todos os inimigos do turno são derrotados.
+- **Atributos Especiais:**
+  - **Chance de Crítico (`_chanCritico`):** 35% de chance de dobrar o dano final desferido.
+  - **Chance de Evasão (`_chanEvasao`):** 23% de chance de esquiva completa de um golpe recebido.
 
 ---
 
@@ -98,6 +113,11 @@ Especialização de `Entidade` voltada exclusivamente para o jogador, contendo m
 - **Métodos:**
   - `Atacar() : (int dano, bool critico)` — Sobrescreve o método sorteando um valor entre `max(1, _dano - 3)` e `_dano`, dobrando o valor e sinalizando `critico = true` quando o golpe crítico ocorre.
 
+#### `Arqueiro : Personagem` (Classe Filha)
+- **Construtor:** `Arqueiro(nome : string)` — Inicializa os atributos base (25 HP, 5 Dano, 35% Crítico, 23% Evasão e 60% de Recuperação).
+- **Métodos:**
+  - `Atacar() : (int dano, bool critico)` — Mesmo cálculo do Guerreiro (valor entre `max(1, _dano - 3)` e `_dano`, dobrado em caso de crítico), mas com uma chance de crítico bem maior.
+
 ---
 
 ### 👾 Hierarquia dos Monstros
@@ -110,23 +130,23 @@ Especialização de `Entidade` para criaturas hostis, centralizando os cálculos
   - `GeraDano(turnoAtual : int, danoBase : int, bonusDano : int) : int` — Calcula o dano progressivo por ciclo.
 
 #### `Goblin : Mob` (Classe Filha)
-- **Construtor:** `Goblin(turnoAtual : int)` — Instancia um monstro focado em evasão (20%), com vida e dano escalonados por ciclo.
+- **Construtor:** `Goblin(turnoAtual : int, num : int)` — Instancia um monstro focado em evasão (20%), com vida e dano escalonados por ciclo. O nome inclui o número do mob na horda (ex.: `Goblin 1`).
 
 #### `Esqueleto : Mob` (Classe Filha)
-- **Construtor:** `Esqueleto(turnoAtual : int)` — Instancia um monstro equilibrado e ofensivo (25 HP Base, 6 Dano Base).
+- **Construtor:** `Esqueleto(turnoAtual : int, num : int)` — Instancia um monstro equilibrado e ofensivo (25 HP Base, 6 Dano Base).
 
 #### `GoblinHero : Mob` (Classe Filha - Chefe)
-- **Construtor:** `GoblinHero(turnoAtual : int)` — Instancia o chefe da horda com vida e dano elevados (50 HP Base, 10 Dano Base).
+- **Construtor:** `GoblinHero(turnoAtual : int, num : int)` — Instancia o chefe da horda com vida e dano elevados (50 HP Base, 10 Dano Base).
 
 ---
 
 ### 🏭 Factories
 
 #### `PersonagemFactory`
-- `CriarPersonagem(tipo : string, nome : string) : Personagem` — Instancia o personagem correto a partir do tipo informado (atualmente suporta `"Guerreiro"`).
+- `CriarPersonagem(tipo : string, nome : string) : Personagem` — Instancia o personagem correto a partir do tipo informado (atualmente suporta `"Guerreiro"` e `"Arqueiro"`).
 
 #### `MobFactory`
-- `CriarMob(tipo : string, turno : int) : Mob` — Instancia o mob correto (`"Goblin"`, `"Esqueleto"` ou `"Goblin Hero"`) a partir do tipo e do turno atual.
+- `CriarMob(tipo : string, turno : int, num : int) : Mob` — Instancia o mob correto (`"Goblin"`, `"Esqueleto"` ou `"Goblin Hero"`) a partir do tipo, do turno atual e do número do mob na horda.
 
 ---
 
@@ -145,7 +165,7 @@ Responsável por gerenciar o ciclo de vida do jogo, agregação das entidades e 
   - `AtacarMob() : (bool Acertou, int Dano, bool Critico)` — Executa o ataque do jogador contra o primeiro mob da horda.
   - `AtacarPersonagem() : (bool Acertou, int Dano, bool Critico)` — Executa o ataque do primeiro mob da horda contra o jogador.
   - `VerificarMobDerrotado() : Mob?` — Verifica se o mob no topo da horda foi derrotado; em caso positivo, o remove da lista e o retorna (caso contrário, retorna `null`).
-  - `TurnoConcluido(nome : string?) : (bool concluido, int vidaRecuperada)` — Verifica se a horda ficou vazia; em caso positivo, aciona a recuperação de vida do jogador (retornando o quanto foi recuperado), concede a recompensa dupla (`BonusDerrotaBoss()`) quando `nome` for `"Goblin Hero"` e retorna `true`.
+  - `TurnoConcluido(ehTurnoEspecial : bool) : (bool concluido, int vidaRecuperada)` — Verifica se a horda ficou vazia; em caso positivo, aciona a recuperação de vida do jogador (retornando o quanto foi recuperado), concede a recompensa dupla (`BonusDerrotaBoss()`) quando `ehTurnoEspecial` for `true` (turno de chefe) e retorna `true`.
   - `GameOver() : bool` — Retorna `true` caso o HP do jogador seja `≤ 0`.
   - `Turno`, `NomePersonagem`, `Personagem`, `HordaInimigo` — Propriedades de leitura para o estado atual da partida.
 
@@ -213,7 +233,8 @@ Micro-RPG/
     │   │   └── GoblinHero.cs
     │   └── Personagens/
     │       ├── Personagem.cs
-    │       └── Guerreiro.cs
+    │       ├── Guerreiro.cs
+    │       └── Arqueiro.cs
     ├── Program.cs
     └── Micro_RPG.csproj
 ```
@@ -230,10 +251,29 @@ Micro-RPG/
 - [x] Ligar a criação do personagem (`CriarPersonagem`) ao fluxo do jogo
 - [x] Adicionar Drop Duplo: o jogador recebe ambos os aprimoramentos (+HP Máximo E +Dano) ao derrotar o Goblin Hero
 - [x] Atualizar o diagrama de classes com as factories
-- [ ] Adicionar novas classes jogáveis além do Guerreiro
-- [ ] **Bug:** ao derrotar o Goblin Hero o jogador recupera vida e ganha os dois bônus automaticamente, mas o jogo ainda pede para escolher entre vida e dano — pular essa escolha nos turnos de chefe
 - [x] Identificar cada inimigo quando houver mais de um na horda (ex.: "Goblin 1", "Goblin 2")
 - [x] Exibir uma mensagem na tela a cada inimigo derrotado (ex.: "Goblin 1 morreu") e mostrar as recompensas (recuperação de vida e escolha de bônus) somente depois que toda a horda for eliminada
+- [x] Adicionar o Arqueiro como segunda classe jogável
+- [ ] Adicionar mais classes jogáveis além de Guerreiro e Arqueiro
+- [ ] Atualizar o diagrama de classes (nova versão): a classe `Arqueiro`, construtores dos mobs com o parâmetro `num`, `MobFactory.CriarMob(tipo, turno, num)` e `TurnoConcluido(ehTurnoEspecial : bool)`
+- [ ] **Bug:** ao derrotar o Goblin Hero o jogador recupera vida e ganha os dois bônus automaticamente, mas o jogo ainda pede para escolher entre vida e dano — pular essa escolha nos turnos de chefe
+- [ ] Remover o arquivo solto `Micro_RPG/Arqueiro.cs` (modelo vazio com `Class1`); a classe de verdade está em `Models/Personagens/Arqueiro.cs`
+- [ ] Revisar o balanceamento do Arqueiro (25 HP, 5 de dano, 35% de crítico, 23% de evasão) em relação ao Guerreiro
+
+### ⚔️ Sistema de Habilidades (planejado)
+
+Ideia: dar de 2 a 3 habilidades aos heróis, com o jogador escolhendo a ação a cada golpe.
+
+- [ ] Criar um menu de ação por golpe no combate (ex.: `1 - Ataque básico`, `2 - Ataque rápido`, `3 - Especial`) e adaptar o `ExecutarCombate`
+- [ ] **Ataque básico:** o `Atacar()` atual, sem custo
+- [ ] **Ataque rápido:** 100% de acerto (ignora a evasão do alvo) com o dano reduzido — adicionar um parâmetro como `ignorarEvasao` no `ReceberDano`
+- [ ] Definir o dano do ataque rápido de forma que ele compense usar (50% do dano deixa o ataque rápido pior que o básico contra a evasão atual dos inimigos; testar algo entre 70% e 80% ou fazê-lo carregar o especial em dobro)
+- [ ] **Ataque especial:** só pode ser usado depois de 5 a 10 ataques — criar um contador de carga (`_cargaEspecial`) em `Personagem`, que sobe a cada ataque e zera após o uso
+- [ ] Criar o método virtual `AtaqueEspecial()` em `Personagem` e sobrescrever em cada classe (ex.: Guerreiro com golpe de 2,5x de dano; Arqueiro com tiro de crítico garantido)
+- [ ] Exibir a carga do especial na tela de status do personagem
+- [ ] Atualizar o diagrama de classes e a documentação com as habilidades
+
+Ordem sugerida: (1) menu de ação com só o ataque básico, (2) ataque rápido, (3) contador de carga e ataque especial.
 
 ---
 
