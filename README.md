@@ -36,7 +36,7 @@ Classe resistente, com mais vida e dano base:
 Classe frágil, mas ágil e com muito mais chance de crítico:
 
 - **Vida Máxima Inicial:** 25 HP.
-- **Dano Base:** 5 (mesmo intervalo dinâmico entre `max(1, Dano - 3)` e `Dano` a cada ataque).
+- **Dano Base:** 5 (mesmo intervalo dinâmico entre `max(1, Dano - 2)` e `Dano` a cada ataque).
 - **Recuperação Base:** Restaura 60% da vida máxima quando todos os inimigos do turno são derrotados.
 - **Atributos Especiais:**
   - **Chance de Crítico (`_chanCritico`):** 35% de chance de dobrar o dano final desferido.
@@ -116,7 +116,7 @@ Especialização de `Entidade` voltada exclusivamente para o jogador, contendo m
 #### `Arqueiro : Personagem` (Classe Filha)
 - **Construtor:** `Arqueiro(nome : string)` — Inicializa os atributos base (25 HP, 5 Dano, 35% Crítico, 23% Evasão e 60% de Recuperação).
 - **Métodos:**
-  - `Atacar() : (int dano, bool critico)` — Mesmo cálculo do Guerreiro (valor entre `max(1, _dano - 2)` e `_dano`, dobrado em caso de crítico), mas com uma chance de crítico bem maior.
+  - `Atacar() : (int dano, bool critico)` — Mesmo cálculo do Guerreiro (valor entre `max(1, _dano - 3)` e `_dano`, dobrado em caso de crítico), mas com uma chance de crítico bem maior.
 
 ---
 
@@ -254,9 +254,26 @@ Micro-RPG/
 - [x] Identificar cada inimigo quando houver mais de um na horda (ex.: "Goblin 1", "Goblin 2")
 - [x] Exibir uma mensagem na tela a cada inimigo derrotado (ex.: "Goblin 1 morreu") e mostrar as recompensas (recuperação de vida e escolha de bônus) somente depois que toda a horda for eliminada
 - [x] Adicionar o Arqueiro como segunda classe jogável
-- [x] Adicionar mais classes jogáveis além de Guerreiro
+- [ ] Adicionar mais classes jogáveis além de Guerreiro e Arqueiro
 - [ ] Atualizar o diagrama de classes (nova versão): a classe `Arqueiro`, construtores dos mobs com o parâmetro `num`, `MobFactory.CriarMob(tipo, turno, num)` e `TurnoConcluido(ehTurnoEspecial : bool)`
 - [ ] **Bug:** ao derrotar o Goblin Hero o jogador recupera vida e ganha os dois bônus automaticamente, mas o jogo ainda pede para escolher entre vida e dano — pular essa escolha nos turnos de chefe
+- [ ] Remover o arquivo solto `Micro_RPG/Arqueiro.cs` (modelo vazio com `Class1`); a classe de verdade está em `Models/Personagens/Arqueiro.cs`
+- [ ] Revisar o balanceamento do Arqueiro (25 HP, 5 de dano, 35% de crítico, 23% de evasão) em relação ao Guerreiro
+
+### ⚔️ Sistema de Habilidades (planejado)
+
+Ideia: dar de 2 a 3 habilidades aos heróis, com o jogador escolhendo a ação a cada golpe.
+
+- [ ] Criar um menu de ação por golpe no combate (ex.: `1 - Ataque básico`, `2 - Ataque rápido`, `3 - Especial`) e adaptar o `ExecutarCombate`
+- [ ] **Ataque básico:** o `Atacar()` atual, sem custo
+- [ ] **Ataque rápido:** 100% de acerto (ignora a evasão do alvo) com o dano reduzido — adicionar um parâmetro como `ignorarEvasao` no `ReceberDano`
+- [ ] Definir o dano do ataque rápido de forma que ele compense usar (50% do dano deixa o ataque rápido pior que o básico contra a evasão atual dos inimigos; testar algo entre 70% e 80% ou fazê-lo carregar o especial em dobro)
+- [ ] **Ataque especial:** só pode ser usado depois de 5 a 10 ataques — criar um contador de carga (`_cargaEspecial`) em `Personagem`, que sobe a cada ataque e zera após o uso
+- [ ] Criar o método virtual `AtaqueEspecial()` em `Personagem` e sobrescrever em cada classe (ex.: Guerreiro com golpe de 2,5x de dano; Arqueiro com tiro de crítico garantido)
+- [ ] Exibir a carga do especial na tela de status do personagem
+- [ ] Atualizar o diagrama de classes e a documentação com as habilidades
+
+Ordem sugerida: (1) menu de ação com só o ataque básico, (2) ataque rápido, (3) contador de carga e ataque especial.
 
 ---
 
