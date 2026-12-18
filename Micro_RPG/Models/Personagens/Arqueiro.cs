@@ -15,9 +15,9 @@ public class Arqueiro : Personagem
             nome: nome,
             vida: 25,
             dano: 5,
-            chanCritico: 0.35,
-            chanEvasao: 0.23,
-            recuperaVida: 0.60)
+            chanCritico: 0.40,
+            chanEvasao: 0.35,
+            recuperaVida: 0.50)
     {
         _Class = "Arqueiro";
     }
