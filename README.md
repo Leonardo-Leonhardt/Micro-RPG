@@ -18,29 +18,20 @@ O objetivo do jogador é sobreviver ao maior número de turnos possível. O jogo
 
 ## 🛡️ Classes Jogáveis
 
-O jogador escolhe a classe na criação do personagem. Ambas herdam de `Personagem`.
+O jogador escolhe a classe na criação do personagem. Todas herdam de `Personagem` e usam o mesmo ataque base: um valor sorteado entre `max(1, Dano - X)` e `Dano`, dobrado em caso de crítico.
 
-### Guerreiro
+| Classe | Vida | Dano | Crítico | Evasão | Recuperação | Intervalo do ataque |
+|---|---|---|---|---|---|---|
+| 🛡️ Guerreiro | 44 | 6 | 10% | 5% | 55% | `Dano - 3` a `Dano` |
+| 🏹 Arqueiro | 25 | 5 | 40% | 35% | 50% | `Dano - 2` a `Dano` |
+| 🔮 Mago | 22 | 9 | 15% | 5% | 65% | `Dano - 1` a `Dano` |
+| 🗡️ Assassino | 20 | 6 | 55% | 25% | 40% | `Dano - 2` a `Dano` |
 
-Classe resistente, com mais vida e dano base:
-
-- **Vida Máxima Inicial:** 40 HP.
-- **Dano Base:** 7 (calcula um valor dinâmico entre `max(1, Dano - 3)` e `Dano` a cada ataque).
-- **Recuperação Base:** Restaura 50% da vida máxima quando todos os inimigos do turno são derrotados.
-- **Atributos Especiais:**
-  - **Chance de Crítico (`_chanCritico`):** 10% de chance de dobrar o dano final desferido.
-  - **Chance de Evasão (`_chanEvasao`):** 5% de chance de esquiva completa de um golpe recebido.
-
-### Arqueiro
-
-Classe frágil, mas ágil e com muito mais chance de crítico:
-
-- **Vida Máxima Inicial:** 25 HP.
-- **Dano Base:** 5 (mesmo intervalo dinâmico entre `max(1, Dano - 2)` e `Dano` a cada ataque).
-- **Recuperação Base:** Restaura 60% da vida máxima quando todos os inimigos do turno são derrotados.
-- **Atributos Especiais:**
-  - **Chance de Crítico (`_chanCritico`):** 35% de chance de dobrar o dano final desferido.
-  - **Chance de Evasão (`_chanEvasao`):** 23% de chance de esquiva completa de um golpe recebido.
+- **Guerreiro:** o mais resistente, com muita vida e pouca esquiva ou crítico.
+- **Arqueiro:** frágil, mas muito ágil, com alta evasão e crítico.
+- **Mago:** o maior dano base e a melhor recuperação de vida, mas com pouca defesa.
+- **Assassino:** o mais frágil, que depende do crítico (55%) e da evasão para sobreviver.
+- **Recuperação:** porcentagem da vida máxima restaurada quando todos os inimigos do turno são derrotados.
 
 ---
 
@@ -52,7 +43,7 @@ Classe frágil, mas ágil e com muito mais chance de crítico:
   - **Sorte Lendária (0.01% de chance - `0.0001`):** +3
 
 - **Regeneração de Vida:** Ao derrotar todos os inimigos de um turno, o personagem tenta recuperar vida:
-  - **Padrão:** Restaura **50% da Vida Máxima**.
+  - **Padrão:** Restaura a porcentagem da Vida Máxima definida pela classe (de 40% no Assassino a 65% no Mago).
   - **Cura Milagrosa (0.01% de chance - `0.0001`):** Restaura **100% da Vida Máxima**!
 
 - **Identidade e Escalonamento dos Inimigos:**
@@ -63,7 +54,7 @@ Classe frágil, mas ágil e com muito mais chance de crítico:
 
 - **Multiplicação de Inimigos (Horda):** Fora dos turnos de chefe, a quantidade de inimigos simultâneos cresce a cada 10 turnos, com um teto de **5 monstros por combate**.
 
-- **Recompensa de Chefe:** 🎁 Ao derrotar o Goblin Hero, o personagem recebe **ambos os aprimoramentos no mesmo turno** (+Vida Máxima E +Dano), aplicados via `BonusDerrotaBoss()`.
+- **Recompensa de Chefe:** 🎁 Ao derrotar o Goblin Hero, o personagem recebe **ambos os aprimoramentos no mesmo turno** (+Vida Máxima E +Dano), aplicados automaticamente via `BonusDerrotaBoss()`, sem pedir escolha ao jogador (no `Program.cs`, o `EscolherBonus()` chama esse método nos turnos múltiplos de 5).
 
 ---
 
@@ -108,15 +99,11 @@ Especialização de `Entidade` voltada exclusivamente para o jogador, contendo m
   - `AumentarVida(upVida : int) : bool` — Incrementa a vida máxima do personagem.
   - `AumentarDano(upDano : int) : bool` — Incrementa o dano base do personagem.
 
-#### `Guerreiro : Personagem` (Classe Filha)
-- **Construtor:** `Guerreiro(nome : string)` — Inicializa os atributos base (40 HP, 7 Dano, 10% Crítico, 5% Evasão e 50% de Recuperação).
+#### Classes filhas: `Guerreiro`, `Arqueiro`, `Mago` e `Assassino`
+Cada uma herda de `Personagem` e define seus atributos base no construtor (ver a tabela na seção Classes Jogáveis).
+- **Construtor:** `Guerreiro(nome : string)`, `Arqueiro(nome : string)`, `Mago(nome : string)` e `Assassino(nome : string)` — cada um chama `base(...)` com sua vida, dano, chance de crítico, chance de evasão e taxa de recuperação, e define o nome da classe em `_Class`.
 - **Métodos:**
-  - `Atacar() : (int dano, bool critico)` — Sobrescreve o método sorteando um valor entre `max(1, _dano - 3)` e `_dano`, dobrando o valor e sinalizando `critico = true` quando o golpe crítico ocorre.
-
-#### `Arqueiro : Personagem` (Classe Filha)
-- **Construtor:** `Arqueiro(nome : string)` — Inicializa os atributos base (25 HP, 5 Dano, 35% Crítico, 23% Evasão e 60% de Recuperação).
-- **Métodos:**
-  - `Atacar() : (int dano, bool critico)` — Mesmo cálculo do Guerreiro (valor entre `max(1, _dano - 3)` e `_dano`, dobrado em caso de crítico), mas com uma chance de crítico bem maior.
+  - `Atacar() : (int dano, bool critico)` — Sobrescreve o método sorteando um valor entre `max(1, _dano - X)` e `_dano` (X é 3 no Guerreiro, 2 no Arqueiro e no Assassino e 1 no Mago), dobrando o valor e sinalizando `critico = true` quando o golpe crítico ocorre.
 
 ---
 
@@ -143,7 +130,7 @@ Especialização de `Entidade` para criaturas hostis, centralizando os cálculos
 ### 🏭 Factories
 
 #### `PersonagemFactory`
-- `CriarPersonagem(tipo : string, nome : string) : Personagem` — Instancia o personagem correto a partir do tipo informado (atualmente suporta `"Guerreiro"` e `"Arqueiro"`).
+- `CriarPersonagem(tipo : string, nome : string) : Personagem` — Instancia o personagem correto a partir do tipo informado (suporta `"Guerreiro"`, `"Arqueiro"`, `"Mago"` e `"Assassino"`; qualquer outro tipo lança `ArgumentException`).
 
 #### `MobFactory`
 - `CriarMob(tipo : string, turno : int, num : int) : Mob` — Instancia o mob correto (`"Goblin"`, `"Esqueleto"` ou `"Goblin Hero"`) a partir do tipo, do turno atual e do número do mob na horda.
@@ -160,12 +147,12 @@ Responsável por gerenciar o ciclo de vida do jogo, agregação das entidades e 
   - `_turno : int`
 - **Métodos:**
   - `EscolherBonus(escolha : string) : (int pontosGanhos, bool critico)` — Aplica o bônus de evolução (vida ou dano) escolhido pelo jogador, retornando os pontos ganhos e se a sorte crítica (Rara ou Lendária) foi acionada.
-  - `BonusDerrotaBoss() : (int vida, int dano)` *(privado)* — Concede os dois aprimoramentos (vida e dano) de uma vez, usado ao derrotar o Goblin Hero.
+  - `BonusDerrotaBoss() : (int vida, int dano)` — Concede os dois aprimoramentos (vida e dano) de uma vez e retorna os pontos ganhos em cada um. É chamado pelo `Program.cs` nos turnos de chefe.
   - `CriarMobs() : int` — Avança o turno e instancia os inimigos correspondentes (horda comum ou o Goblin Hero nos turnos de chefe), retornando a quantidade de mobs comuns criados.
   - `AtacarMob() : (bool Acertou, int Dano, bool Critico)` — Executa o ataque do jogador contra o primeiro mob da horda.
   - `AtacarPersonagem() : (bool Acertou, int Dano, bool Critico)` — Executa o ataque do primeiro mob da horda contra o jogador.
   - `VerificarMobDerrotado() : Mob?` — Verifica se o mob no topo da horda foi derrotado; em caso positivo, o remove da lista e o retorna (caso contrário, retorna `null`).
-  - `TurnoConcluido(ehTurnoEspecial : bool) : (bool concluido, int vidaRecuperada)` — Verifica se a horda ficou vazia; em caso positivo, aciona a recuperação de vida do jogador (retornando o quanto foi recuperado), concede a recompensa dupla (`BonusDerrotaBoss()`) quando `ehTurnoEspecial` for `true` (turno de chefe) e retorna `true`.
+  - `TurnoConcluido(ehTurnoEspecial : bool) : (bool concluido, int vidaRecuperada)` — Verifica se a horda ficou vazia; em caso positivo, aciona a recuperação de vida do jogador (retornando o quanto foi recuperado) e retorna `true`. O parâmetro `ehTurnoEspecial` ainda existe na assinatura, mas não é usado.
   - `GameOver() : bool` — Retorna `true` caso o HP do jogador seja `≤ 0`.
   - `Turno`, `NomePersonagem`, `Personagem`, `HordaInimigo` — Propriedades de leitura para o estado atual da partida.
 
@@ -234,7 +221,9 @@ Micro-RPG/
     │   └── Personagens/
     │       ├── Personagem.cs
     │       ├── Guerreiro.cs
-    │       └── Arqueiro.cs
+    │       ├── Arqueiro.cs
+    │       ├── Mago.cs
+    │       └── Assassino.cs
     ├── Program.cs
     └── Micro_RPG.csproj
 ```
@@ -253,12 +242,14 @@ Micro-RPG/
 - [x] Atualizar o diagrama de classes com as factories
 - [x] Identificar cada inimigo quando houver mais de um na horda (ex.: "Goblin 1", "Goblin 2")
 - [x] Exibir uma mensagem na tela a cada inimigo derrotado (ex.: "Goblin 1 morreu") e mostrar as recompensas (recuperação de vida e escolha de bônus) somente depois que toda a horda for eliminada
-- [x] Adicionar o Arqueiro como segunda classe jogável
-- [ ] Adicionar mais classes jogáveis além de Guerreiro e Arqueiro
-- [ ] Atualizar o diagrama de classes (nova versão): a classe `Arqueiro`, construtores dos mobs com o parâmetro `num`, `MobFactory.CriarMob(tipo, turno, num)` e `TurnoConcluido(ehTurnoEspecial : bool)`
-- [ ] **Bug:** ao derrotar o Goblin Hero o jogador recupera vida e ganha os dois bônus automaticamente, mas o jogo ainda pede para escolher entre vida e dano — pular essa escolha nos turnos de chefe
-- [ ] Remover o arquivo solto `Micro_RPG/Arqueiro.cs` (modelo vazio com `Class1`); a classe de verdade está em `Models/Personagens/Arqueiro.cs`
-- [ ] Revisar o balanceamento do Arqueiro (25 HP, 5 de dano, 35% de crítico, 23% de evasão) em relação ao Guerreiro
+- [x] Adicionar novas classes jogáveis: Arqueiro, Mago e Assassino
+- [x] Remover o arquivo solto `Micro_RPG/Arqueiro.cs`
+- [ ] Atualizar o diagrama de classes (nova versão): as classes `Arqueiro`, `Mago` e `Assassino`, construtores dos mobs com o parâmetro `num`, `MobFactory.CriarMob(tipo, turno, num)` e `TurnoConcluido(ehTurnoEspecial : bool)`
+- [x] **Bug:** ao derrotar o Goblin Hero o jogador recupera vida e ganha os dois bônus automaticamente, mas o jogo ainda pede para escolher entre vida e dano — pular essa escolha nos turnos de chefe
+- [x] Remover o parâmetro `ehTurnoEspecial` de `TurnoConcluido`, que não é mais usado
+- [x] Tratar entrada inválida no `EscolherBonus()` do `Program.cs`: `Convert.ToInt32` lança exceção com texto e uma opção diferente de 1 ou 2 faz o jogador perder o bônus sem aviso
+- [x] **Bug:** a opção 4 do menu de classes retorna `"Assisso"` em vez de `"Assassino"`, então escolher o Assassino lança `ArgumentException` na factory
+- [ ] Revisar o balanceamento das quatro classes (simular contra os inimigos e o ganho de evolução)
 
 ### ⚔️ Sistema de Habilidades (planejado)
 
