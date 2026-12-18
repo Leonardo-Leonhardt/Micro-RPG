@@ -92,7 +92,7 @@ public class GerenciadorJogo
     /// Escolhe o bônus para o personagem após derrotar um boss.
     /// </summary>
     /// <returns>Uma tupla com os pontos de vida e dano ganhos.</returns>
-    private (int vida, int dano) BonusDerrotaBoss()
+    public (int vida, int dano) BonusDerrotaBoss()
     {
         return (vida: EscolherBonus("vida").pontosGanhos, dano: EscolherBonus("dano").pontosGanhos);
     }
@@ -201,7 +201,7 @@ public class GerenciadorJogo
     /// </summary>
     /// <param name="nome">O nome do último mob derrotado.</param>
     /// <returns><c>true</c> se a horda foi derrotada e o turno foi concluído; caso contrário, <c>false</c>.</returns>
-    public (bool concluido, int vidaRecuperada) TurnoConcluido(bool ehTurnoEspecial)
+    public (bool concluido, int vidaRecuperada) TurnoConcluido()
     {
         if (_hordaInimigo.Count <= 0)
         {

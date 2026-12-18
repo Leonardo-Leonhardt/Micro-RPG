@@ -69,7 +69,7 @@ namespace Micro_RPG
                 }
                 else if (mob == null)
                 {
-                    int vidaRecuperada = jogo.TurnoConcluido(jogo.Turno % 5 == 0).vidaRecuperada;
+                    int vidaRecuperada = jogo.TurnoConcluido().vidaRecuperada;
 
                     ShowLoading($"\n{jogo.Personagem.Nome} recuperou {vidaRecuperada} de vida!!!", true);
 
@@ -131,7 +131,7 @@ namespace Micro_RPG
                         1 => "Guerreiro",
                         2 => "Arqueiro",
                         3 => "Mago",
-                        4 => "Assisso",
+                        4 => "Assassino",
                         _ => null
                     };
 
@@ -242,7 +242,6 @@ namespace Micro_RPG
         static void EscolherBonus()
         {
             int opcao = 0;
-            int numDeOpcao = 2;
             string cabecalho = "ESCOLHA DE BONUS";
             string mensagem = $"Bonus de vida escolhido! Vida aumentada em";
 
@@ -252,20 +251,33 @@ namespace Micro_RPG
 
             if (jogo.Turno % 5 != 0)
             {
-                Console.WriteLine("\nEscolha seu bonus");
-                Console.WriteLine("1 - Vida");
-                Console.WriteLine("2 - Dano\n");
-                opcao = Convert.ToInt32(Console.ReadLine());
-
-                Escolhar(opcao);
+                Escolhar(MenuBonus());
             }
             else
             {
-                for (int x = 0; x < numDeOpcao; x++)
-                {
-                    Escolhar(x + 1);
-                }
+                var (vida, dano) = jogo.BonusDerrotaBoss();
+                ShowLoading($"\nBonus de vida: {vida}, Bonus de dano: {dano}!", false);
             }
+        }
+
+        static int MenuBonus()
+        {
+            int opcao = 0;
+            string cabecalho = "ESCOLHA DE BONUS";
+            string mensagem = $"Bonus de vida escolhido! Vida aumentada em";
+
+            do
+            {
+                ShowCabecalho(cabecalho);
+                VisualizarStatus(false, jogo.Personagem);
+
+
+                Console.WriteLine("\nEscolha seu bonus");
+                Console.WriteLine("1 - Vida");
+                Console.WriteLine("2 - Dano\n");
+            } while (!int.TryParse(Console.ReadLine(), out opcao) || opcao > 2 || opcao < 1);
+
+            return opcao;
         }
 
         static void Escolhar(int opcao)
