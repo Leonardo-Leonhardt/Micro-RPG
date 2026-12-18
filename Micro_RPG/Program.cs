@@ -120,6 +120,8 @@ namespace Micro_RPG
                 Console.WriteLine("\nEscolha o tipo de personagem:");
                 Console.WriteLine("1 - Guerreiro");
                 Console.WriteLine("2 - Arqueiro");
+                Console.WriteLine("3 - Mago");
+                Console.WriteLine("4 - Assassino");
                 Console.WriteLine();
 
                 if (int.TryParse(Console.ReadLine(), out int opcao))
@@ -128,6 +130,8 @@ namespace Micro_RPG
                     {
                         1 => "Guerreiro",
                         2 => "Arqueiro",
+                        3 => "Mago",
+                        4 => "Assisso",
                         _ => null
                     };
 
@@ -238,17 +242,34 @@ namespace Micro_RPG
         static void EscolherBonus()
         {
             int opcao = 0;
+            int numDeOpcao = 2;
             string cabecalho = "ESCOLHA DE BONUS";
             string mensagem = $"Bonus de vida escolhido! Vida aumentada em";
 
 
             ShowCabecalho(cabecalho);
             VisualizarStatus(false, jogo.Personagem);
-            Console.WriteLine("\nEscolha seu bonus");
-            Console.WriteLine("1 - Vida");
-            Console.WriteLine("2 - Dano\n");
-            opcao = Convert.ToInt32(Console.ReadLine());
 
+            if (jogo.Turno % 5 != 0)
+            {
+                Console.WriteLine("\nEscolha seu bonus");
+                Console.WriteLine("1 - Vida");
+                Console.WriteLine("2 - Dano\n");
+                opcao = Convert.ToInt32(Console.ReadLine());
+
+                Escolhar(opcao);
+            }
+            else
+            {
+                for (int x = 0; x < numDeOpcao; x++)
+                {
+                    Escolhar(x + 1);
+                }
+            }
+        }
+
+        static void Escolhar(int opcao)
+        {
             switch (opcao)
             {
                 case 1:

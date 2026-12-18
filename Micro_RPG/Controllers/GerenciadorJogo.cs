@@ -207,11 +207,6 @@ public class GerenciadorJogo
         {
             int vidaRecuperada= RecuperarVida().Cura;
 
-            if (ehTurnoEspecial)
-            {
-                BonusDerrotaBoss();
-            }
-
             return (true, vidaRecuperada);
         }
 

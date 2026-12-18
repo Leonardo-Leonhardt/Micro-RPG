@@ -17,6 +17,8 @@ public static class PersonagemFactory
         {
             "guerreiro" => new Guerreiro(nome),
             "arqueiro" => new Arqueiro(nome),
+            "mago" => new Mago(nome),
+            "assassino" => new Assassino(nome),
             _ => throw new ArgumentException($"Tipo de personagem desconhecido: {tipo}")
         };
     }
