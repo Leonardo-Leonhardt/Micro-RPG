@@ -67,7 +67,7 @@ O jogador escolhe a classe na criação do personagem. Todas herdam de `Personag
 
 ## 📐 Estrutura de Classes (UML)
 
-![Diagrama de Classes](docs/diagramas/diagrama-classes-v2.png)
+![Diagrama de Classes](docs/diagramas/diagrama-classes-v3.png)
 
 ### `Entidade` (Classe Abstrata Base)
 Classe fundamental que centraliza os atributos e regras de combate compartilhados por todas as criaturas do jogo.
@@ -244,7 +244,7 @@ Micro-RPG/
 - [x] Exibir uma mensagem na tela a cada inimigo derrotado (ex.: "Goblin 1 morreu") e mostrar as recompensas (recuperação de vida e escolha de bônus) somente depois que toda a horda for eliminada
 - [x] Adicionar novas classes jogáveis: Arqueiro, Mago e Assassino
 - [x] Remover o arquivo solto `Micro_RPG/Arqueiro.cs`
-- [ ] Atualizar o diagrama de classes (nova versão): as classes `Arqueiro`, `Mago` e `Assassino`, construtores dos mobs com o parâmetro `num`, `MobFactory.CriarMob(tipo, turno, num)` e `TurnoConcluido(ehTurnoEspecial : bool)`
+- [x] Atualizar o diagrama de classes (nova versão): as classes `Arqueiro`, `Mago` e `Assassino`, construtores dos mobs com o parâmetro `num`, `MobFactory.CriarMob(tipo, turno, num)` e `TurnoConcluido(ehTurnoEspecial : bool)`
 - [x] **Bug:** ao derrotar o Goblin Hero o jogador recupera vida e ganha os dois bônus automaticamente, mas o jogo ainda pede para escolher entre vida e dano — pular essa escolha nos turnos de chefe
 - [x] Remover o parâmetro `ehTurnoEspecial` de `TurnoConcluido`, que não é mais usado
 - [x] Tratar entrada inválida no `EscolherBonus()` do `Program.cs`: `Convert.ToInt32` lança exceção com texto e uma opção diferente de 1 ou 2 faz o jogador perder o bônus sem aviso
