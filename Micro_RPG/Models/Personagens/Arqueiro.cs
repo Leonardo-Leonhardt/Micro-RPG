@@ -13,11 +13,11 @@ public class Arqueiro : Personagem
     public Arqueiro(string nome)
         : base(
             nome: nome,
-            vida: 25,
+            vida: 27,
             dano: 5,
             chanCritico: 0.40,
             chanEvasao: 0.35,
-            recuperaVida: 0.50)
+            recuperaVida: 0.55)
     {
         _Class = "Arqueiro";
     }

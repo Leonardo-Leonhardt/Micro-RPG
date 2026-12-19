@@ -77,6 +77,7 @@ public class GerenciadorJogo
 
         if (escolha == "vida")
         {
+            pontosGanhos *= 2;
             _personagem.AumentarVida(pontosGanhos);
         }
         else if (escolha == "dano")

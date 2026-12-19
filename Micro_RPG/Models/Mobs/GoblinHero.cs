@@ -13,8 +13,8 @@ public class GoblinHero : Mob
     public GoblinHero(int turnoAtual, int num)
         : base(
             nome: $"Goblin Hero",
-            vida: GeraVida(turnoAtual, vidaBase: 30, bonusVida: 10),
-            dano: GeraDano(turnoAtual, danoBase: 10, bonusDano: 5),
+            vida: GeraVida(turnoAtual, vidaBase: 25, bonusVida: 12),
+            dano: GeraDano(turnoAtual, danoBase: 7, bonusDano: 5),
             chanCritico: 0.15,
             chanEvasao: 0.25)
     {

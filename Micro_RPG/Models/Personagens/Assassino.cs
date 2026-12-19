@@ -12,11 +12,11 @@ namespace Micro_RPG.Models.Personagens;
     public Assassino(string nome)
         : base(
             nome: nome,
-            vida: 20,
+            vida: 26,
         dano: 6,
         chanCritico: 0.55,
         chanEvasao: 0.25,
-        recuperaVida: 0.40)
+        recuperaVida: 0.45)
     {
         _Class = "Assassino";
     }

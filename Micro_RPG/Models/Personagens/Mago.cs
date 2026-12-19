@@ -13,7 +13,7 @@ public class Mago : Personagem
     public Mago(string nome)
         : base(
             nome: nome,
-            vida: 22,
+            vida: 26,
             dano: 9,
             chanCritico: 0.15,
             chanEvasao: 0.05,

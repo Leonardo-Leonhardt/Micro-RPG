@@ -40,9 +40,9 @@ public abstract class Mob : Entidade
         int vidaNoCiclo = (turnoAtual % 5) switch
         {
             1 => 0,
-            2 => 4,
-            3 => 9,
-            4 => 15,
+            2 => 1,
+            3 => 3,
+            4 => 5,
             _ => 0
         };
 

@@ -22,35 +22,35 @@ O jogador escolhe a classe na criação do personagem. Todas herdam de `Personag
 
 | Classe | Vida | Dano | Crítico | Evasão | Recuperação | Intervalo do ataque |
 |---|---|---|---|---|---|---|
-| 🛡️ Guerreiro | 44 | 6 | 10% | 5% | 55% | `Dano - 3` a `Dano` |
-| 🏹 Arqueiro | 25 | 5 | 40% | 35% | 50% | `Dano - 2` a `Dano` |
-| 🔮 Mago | 22 | 9 | 15% | 5% | 65% | `Dano - 1` a `Dano` |
-| 🗡️ Assassino | 20 | 6 | 55% | 25% | 40% | `Dano - 2` a `Dano` |
+| 🛡️ Guerreiro | 40 | 7 | 10% | 5% | 55% | `Dano - 3` a `Dano` |
+| 🏹 Arqueiro | 27 | 5 | 40% | 35% | 55% | `Dano - 2` a `Dano` |
+| 🔮 Mago | 26 | 9 | 15% | 5% | 65% | `Dano - 1` a `Dano` |
+| 🗡️ Assassino | 26 | 6 | 55% | 25% | 45% | `Dano - 2` a `Dano` |
 
 - **Guerreiro:** o mais resistente, com muita vida e pouca esquiva ou crítico.
 - **Arqueiro:** frágil, mas muito ágil, com alta evasão e crítico.
 - **Mago:** o maior dano base e a melhor recuperação de vida, mas com pouca defesa.
-- **Assassino:** o mais frágil, que depende do crítico (55%) e da evasão para sobreviver.
+- **Assassino:** o que mais depende do crítico (55%) e da evasão para sobreviver, com vida parecida com a do Mago.
 - **Recuperação:** porcentagem da vida máxima restaurada quando todos os inimigos do turno são derrotados.
 
 ---
 
 ## ⚖️ Mecânicas de Jogo & Escalabilidade
 
-- **Evolução do Jogador:** O jogador escolhe entre aprimorar **Vida Máxima** ou **Dano** (`EscolherBonus`). O valor base é **+1**, com chances de sorte crítica (*RNG*):
-  - **Ganho Padrão:** +1 (Base)
-  - **Sorte Rara (5% de chance - `0.05`):** +2
-  - **Sorte Lendária (0.01% de chance - `0.0001`):** +3
+- **Evolução do Jogador:** O jogador escolhe entre aprimorar **Vida Máxima** ou **Dano** (`EscolherBonus`). O ganho de **Dano** tem valor base **+1**, e o de **Vida Máxima** vale o **dobro** (cada ponto de vida ganho é multiplicado por 2). Há chances de sorte crítica (*RNG*):
+  - **Ganho Padrão:** +1 de Dano ou +2 de Vida Máxima
+  - **Sorte Rara (5% de chance - `0.05`):** +2 de Dano ou +4 de Vida Máxima
+  - **Sorte Lendária (0.01% de chance - `0.0001`):** +3 de Dano ou +6 de Vida Máxima
 
 - **Regeneração de Vida:** Ao derrotar todos os inimigos de um turno, o personagem tenta recuperar vida:
-  - **Padrão:** Restaura a porcentagem da Vida Máxima definida pela classe (de 40% no Assassino a 65% no Mago).
+  - **Padrão:** Restaura a porcentagem da Vida Máxima definida pela classe (de 45% no Assassino a 65% no Mago).
   - **Cura Milagrosa (0.01% de chance - `0.0001`):** Restaura **100% da Vida Máxima**!
 
 - **Identidade e Escalonamento dos Inimigos:**
-  - 👺 **Goblin (Tank):** Foco em evasão (20%). Vida base 15 (+8 por ciclo), dano base 3 (+4 por ciclo), 10% de crítico.
-  - 💀 **Esqueleto (Ataque/DPS):** Foco em dano. Vida base 25 (+5 por ciclo), dano base 6 (+7 por ciclo), 5% de crítico e 10% de evasão.
-  - 👑 **Goblin Hero (Chefe):** Surge sozinho a cada turno múltiplo de 5, substituindo a horda comum daquele turno. Vida base 50 (+10 por ciclo), dano base 10 (+5 por ciclo), 15% de crítico e 25% de evasão.
-  - A vida e o dano de todos os mobs escalam tanto pelo **ciclo de 5 turnos** em que se encontram quanto pela posição dentro do ciclo (`GeraVida` / `GeraDano`), ficando progressivamente mais difíceis. O bônus de dano por ciclo é calculado com arredondamento (`Math.Round`) em vez de divisão inteira truncada, garantindo um crescimento gradual em vez de ficar travado por dezenas de turnos.
+  - 👺 **Goblin (Tank):** Foco em evasão (20%). Vida base 15 (+8 por ciclo), dano base 3 (cerca de +0,6 por ciclo, arredondado), 10% de crítico.
+  - 💀 **Esqueleto (Ataque/DPS):** Foco em dano. Vida base 25 (+6 por ciclo), dano base 6 (+1 por ciclo), 5% de crítico e 10% de evasão.
+  - 👑 **Goblin Hero (Chefe):** Surge sozinho a cada turno múltiplo de 5, substituindo a horda comum daquele turno. Vida base 25 (+12 por ciclo), dano base 7 (cerca de +0,7 por ciclo, arredondado), 15% de crítico e 25% de evasão.
+  - A vida e o dano de todos os mobs escalam tanto pelo **ciclo de 5 turnos** em que se encontram quanto pela posição dentro do ciclo (`GeraVida` / `GeraDano`), ficando progressivamente mais difíceis. Dentro de cada ciclo a vida ainda ganha um extra que cresce a cada turno (+0, +1, +3 e +5 nos turnos 1 a 4 do ciclo; o turno de chefe não recebe esse extra). O bônus de dano por ciclo é calculado com arredondamento (`Math.Round`) em vez de divisão inteira truncada, garantindo um crescimento gradual em vez de ficar travado por dezenas de turnos.
 
 - **Multiplicação de Inimigos (Horda):** Fora dos turnos de chefe, a quantidade de inimigos simultâneos cresce a cada 10 turnos, com um teto de **5 monstros por combate**.
 
@@ -123,7 +123,7 @@ Especialização de `Entidade` para criaturas hostis, centralizando os cálculos
 - **Construtor:** `Esqueleto(turnoAtual : int, num : int)` — Instancia um monstro equilibrado e ofensivo (25 HP Base, 6 Dano Base).
 
 #### `GoblinHero : Mob` (Classe Filha - Chefe)
-- **Construtor:** `GoblinHero(turnoAtual : int, num : int)` — Instancia o chefe da horda com vida e dano elevados (50 HP Base, 10 Dano Base).
+- **Construtor:** `GoblinHero(turnoAtual : int, num : int)` — Instancia o chefe da horda com vida e dano elevados (25 HP Base, 7 Dano Base).
 
 ---
 
@@ -146,7 +146,7 @@ Responsável por gerenciar o ciclo de vida do jogo, agregação das entidades e 
   - `_hordaInimigo : List<Mob>`
   - `_turno : int`
 - **Métodos:**
-  - `EscolherBonus(escolha : string) : (int pontosGanhos, bool critico)` — Aplica o bônus de evolução (vida ou dano) escolhido pelo jogador, retornando os pontos ganhos e se a sorte crítica (Rara ou Lendária) foi acionada.
+  - `EscolherBonus(escolha : string) : (int pontosGanhos, bool critico)` — Aplica o bônus de evolução (vida ou dano) escolhido pelo jogador, retornando os pontos ganhos (já dobrados quando a escolha é vida) e se a sorte crítica (Rara ou Lendária) foi acionada.
   - `BonusDerrotaBoss() : (int vida, int dano)` — Concede os dois aprimoramentos (vida e dano) de uma vez e retorna os pontos ganhos em cada um. É chamado pelo `Program.cs` nos turnos de chefe.
   - `CriarMobs() : int` — Avança o turno e instancia os inimigos correspondentes (horda comum ou o Goblin Hero nos turnos de chefe), retornando a quantidade de mobs comuns criados.
   - `AtacarMob() : (bool Acertou, int Dano, bool Critico)` — Executa o ataque do jogador contra o primeiro mob da horda.
@@ -250,7 +250,8 @@ Micro-RPG/
 - [x] Tratar entrada inválida no `EscolherBonus()` do `Program.cs`: `Convert.ToInt32` lança exceção com texto e uma opção diferente de 1 ou 2 faz o jogador perder o bônus sem aviso
 - [x] **Bug:** a opção 4 do menu de classes retorna `"Assisso"` em vez de `"Assassino"`, então escolher o Assassino lança `ArgumentException` na factory
 - [x] Corrigir detalhes do diagrama v3 em relação ao código: no `Program`, o campo é `jogo` (não `Joga`), o `Menu()` não existe mais e faltam `ShowLoading`, `ShowCabecalho`, `MenuBonus` e `Escolhar`; no `GerenciadorJogo`, o campo é `_personagem` (não `_jogador`); os construtores de `Goblin`, `Esqueleto` e `GoblinHero` recebem `(turnoAtual : int, num : int)`; `AumentarVida` e `AumentarDano` retornam `bool` (não `int`)
-- [ ] Revisar o balanceamento das quatro classes (simular contra os inimigos e o ganho de evolução)
+- [x] Revisar o balanceamento das quatro classes e dos mobs por simulação: ganho de vida dobrado, mobs mais duros, Goblin Hero com 25 HP e dano 7 e ajustes nos atributos das classes (com a estratégia de alternar vida e dano, todas as classes passam a mediana de morte entre os turnos 8 e 12)
+- [ ] Equilibrar a escolha de bônus: com os valores atuais, escolher só Dano ainda é a melhor estratégia em todas as classes, e a chance de passar do turno 15 fica abaixo de 30%
 
 ### ⚔️ Sistema de Habilidades (planejado)
 
