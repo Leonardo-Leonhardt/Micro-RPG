@@ -241,9 +241,7 @@ namespace Micro_RPG
         #region Bonus
         static void EscolherBonus()
         {
-            int opcao = 0;
             string cabecalho = "ESCOLHA DE BONUS";
-            string mensagem = $"Bonus de vida escolhido! Vida aumentada em";
 
 
             ShowCabecalho(cabecalho);
@@ -282,15 +280,19 @@ namespace Micro_RPG
 
         static void Escolhar(int opcao)
         {
+
+            string vida = "Vida aumentada em";
+            string dano = "Dano aumentado em";
+
             switch (opcao)
             {
                 case 1:
                     var bonusVida = jogo.EscolherBonus("vida");
-                    ShowLoading(bonusVida.critico ? $"Crítico!" : $"\nVida aumentada em {bonusVida.pontosGanhos}!", false);
+                    ShowLoading(bonusVida.critico ? $"Crítico! \n{vida} {bonusVida.pontosGanhos}!" : $"\n{vida} {bonusVida.pontosGanhos}!", false);
                     break;
                 case 2:
                     var bonusDano = jogo.EscolherBonus("dano");
-                    ShowLoading(bonusDano.critico ? $"Crítico!" : $"\nDano aumentado em {bonusDano.pontosGanhos}!", false);
+                    ShowLoading(bonusDano.critico ? $"Crítico! \n{dano} {bonusDano.pontosGanhos}!" : $"\n{dano} {bonusDano.pontosGanhos}!", false);
                     break;
             }
         }
