@@ -152,7 +152,7 @@ Responsável por gerenciar o ciclo de vida do jogo, agregação das entidades e 
   - `AtacarMob() : (bool Acertou, int Dano, bool Critico)` — Executa o ataque do jogador contra o primeiro mob da horda.
   - `AtacarPersonagem() : (bool Acertou, int Dano, bool Critico)` — Executa o ataque do primeiro mob da horda contra o jogador.
   - `VerificarMobDerrotado() : Mob?` — Verifica se o mob no topo da horda foi derrotado; em caso positivo, o remove da lista e o retorna (caso contrário, retorna `null`).
-  - `TurnoConcluido(ehTurnoEspecial : bool) : (bool concluido, int vidaRecuperada)` — Verifica se a horda ficou vazia; em caso positivo, aciona a recuperação de vida do jogador (retornando o quanto foi recuperado) e retorna `true`. O parâmetro `ehTurnoEspecial` ainda existe na assinatura, mas não é usado.
+  - `TurnoConcluido() : (bool concluido, int vidaRecuperada)` — Verifica se a horda ficou vazia; em caso positivo, aciona a recuperação de vida do jogador (retornando o quanto foi recuperado) e retorna `true`.
   - `GameOver() : bool` — Retorna `true` caso o HP do jogador seja `≤ 0`.
   - `Turno`, `NomePersonagem`, `Personagem`, `HordaInimigo` — Propriedades de leitura para o estado atual da partida.
 
@@ -244,11 +244,12 @@ Micro-RPG/
 - [x] Exibir uma mensagem na tela a cada inimigo derrotado (ex.: "Goblin 1 morreu") e mostrar as recompensas (recuperação de vida e escolha de bônus) somente depois que toda a horda for eliminada
 - [x] Adicionar novas classes jogáveis: Arqueiro, Mago e Assassino
 - [x] Remover o arquivo solto `Micro_RPG/Arqueiro.cs`
-- [x] Atualizar o diagrama de classes (nova versão): as classes `Arqueiro`, `Mago` e `Assassino`, construtores dos mobs com o parâmetro `num`, `MobFactory.CriarMob(tipo, turno, num)` e `TurnoConcluido(ehTurnoEspecial : bool)`
+- [x] Atualizar o diagrama de classes (nova versão): as classes `Arqueiro`, `Mago` e `Assassino`, construtores dos mobs com o parâmetro `num`, `MobFactory.CriarMob(tipo, turno, num)`, `TurnoConcluido()` sem parâmetros e `BonusDerrotaBoss()` público
 - [x] **Bug:** ao derrotar o Goblin Hero o jogador recupera vida e ganha os dois bônus automaticamente, mas o jogo ainda pede para escolher entre vida e dano — pular essa escolha nos turnos de chefe
 - [x] Remover o parâmetro `ehTurnoEspecial` de `TurnoConcluido`, que não é mais usado
 - [x] Tratar entrada inválida no `EscolherBonus()` do `Program.cs`: `Convert.ToInt32` lança exceção com texto e uma opção diferente de 1 ou 2 faz o jogador perder o bônus sem aviso
 - [x] **Bug:** a opção 4 do menu de classes retorna `"Assisso"` em vez de `"Assassino"`, então escolher o Assassino lança `ArgumentException` na factory
+- [x] Corrigir detalhes do diagrama v3 em relação ao código: no `Program`, o campo é `jogo` (não `Joga`), o `Menu()` não existe mais e faltam `ShowLoading`, `ShowCabecalho`, `MenuBonus` e `Escolhar`; no `GerenciadorJogo`, o campo é `_personagem` (não `_jogador`); os construtores de `Goblin`, `Esqueleto` e `GoblinHero` recebem `(turnoAtual : int, num : int)`; `AumentarVida` e `AumentarDano` retornam `bool` (não `int`)
 - [ ] Revisar o balanceamento das quatro classes (simular contra os inimigos e o ganho de evolução)
 
 ### ⚔️ Sistema de Habilidades (planejado)
